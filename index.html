@@ -137,7 +137,6 @@ html,body{height:100dvh;overflow:hidden}
   <div class="frame-title">デジタル封筒貯金</div>
   <button class="frame-btn" id="historyBtn" aria-label="履歴を開く"><span class="frame-icon">≡</span><span class="frame-label">履歴</span></button>
   <button class="frame-btn" id="soundBtn" aria-label="効果音をオフにする" aria-pressed="true"><span class="frame-icon" id="soundIcon">♪</span><span class="frame-label" id="soundLabel">音オン</span></button>
-  <button class="frame-btn" id="settingsBtn" aria-label="設定を開く"><span class="frame-icon">⚙</span><span class="frame-label">設定</span></button>
 </header>
 <div class="bottom-frame" aria-hidden="true"></div>
 <main class="app">
@@ -519,7 +518,6 @@ html,body{height:100dvh;overflow:hidden}
     document.getElementById("settingsHistory").addEventListener("click", openHistory);
   }
   document.getElementById("historyBtn").addEventListener("click", openHistory);
-  document.getElementById("settingsBtn").addEventListener("click", openSettings);
   soundBtn.addEventListener("click", () => { state.sound = !state.sound; render(); if (state.sound) beep("success"); });
 
   render();
