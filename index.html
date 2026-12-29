@@ -13,23 +13,22 @@
 <title>デジタル封筒貯金</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{color-scheme:light dark;--ink:#2f3a2e;--paper:#fffdf4;--dim:#6d7263;--border:#e3ddc8;--blue:#dff3f5;--blue-edge:#b9dde2;--orange:#e85d3d;--green:#3f5a3a;--shadow:0 10px 18px rgba(40,50,25,.28)}
+:root{color-scheme:light;--ink:#2f3a2e;--paper:#fffdf4;--dim:#6d7263;--border:#e3ddc8;--blue:#dff3f5;--blue-edge:#b9dde2;--orange:#e85d3d;--green:#3f5a3a;--shadow:0 10px 18px rgba(40,50,25,.28)}
 html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;color:var(--ink)}
 body{min-height:100dvh;overflow-x:hidden;background-color:#a9ad7c;background-image:linear-gradient(to right,rgba(47,74,52,.85) 0 10px,transparent 10px),linear-gradient(to bottom,rgba(47,74,52,.55) 0 6px,transparent 6px),repeating-linear-gradient(to right,rgba(255,255,235,.10) 0 2px,rgba(70,80,40,.08) 2px 4px),repeating-linear-gradient(to bottom,rgba(255,255,235,.06) 0 3px,rgba(70,80,40,.05) 3px 6px),linear-gradient(160deg,#b7ba8b 0%,#a3a878 55%,#979c6c 100%);background-size:50% 340px,100% 340px,100% 100%,100% 100%,100% 100%}
-@media(prefers-color-scheme:dark){:root{--paper:#26291f;--ink:#f0efdf;--dim:#b3b69e;--border:#3d4130}body{background-color:#565c3e;background-image:linear-gradient(to right,rgba(24,40,28,.9) 0 10px,transparent 10px),linear-gradient(to bottom,rgba(24,40,28,.6) 0 6px,transparent 6px),repeating-linear-gradient(to right,rgba(255,255,235,.05) 0 2px,rgba(0,0,0,.12) 2px 4px),repeating-linear-gradient(to bottom,rgba(255,255,235,.03) 0 3px,rgba(0,0,0,.10) 3px 6px),linear-gradient(160deg,#60664a 0%,#525840 55%,#484e38 100%)}}
 button,input{font:inherit}button{cursor:pointer}
 .font-hand{font-family:"Yusei Magic","Hiragino Maru Gothic ProN",system-ui,sans-serif}
-:root{--top-frame:calc(env(safe-area-inset-top) + 68px);--bottom-frame:calc(env(safe-area-inset-bottom) + 172px)}
-.app{width:100%;max-width:720px;margin:0 auto;padding:calc(var(--top-frame) + 18px) 12px calc(var(--bottom-frame) + 22px)}
-.top-frame,.bottom-frame{position:fixed;left:0;right:0;z-index:25;background:repeating-linear-gradient(to right,rgba(255,235,190,.06) 0 2px,rgba(35,20,8,.10) 2px 5px),linear-gradient(to bottom,#755334,#5b3f27 55%,#4a301d);box-shadow:0 8px 20px rgba(35,25,10,.35)}
-.top-frame{top:0;height:var(--top-frame);border-bottom:4px solid #2e2013;box-shadow:inset 0 -2px 0 #c9a45c,0 8px 20px rgba(35,25,10,.35);display:flex;align-items:flex-end;gap:8px;padding:0 10px 8px}
-.bottom-frame{bottom:0;height:var(--bottom-frame);border-top:4px solid #2e2013;box-shadow:inset 0 2px 0 #c9a45c,0 -8px 20px rgba(35,25,10,.35)}
-.frame-title{flex:1;min-width:0;color:#fff7df;font-family:"Yusei Magic","Hiragino Maru Gothic ProN",system-ui,sans-serif;font-size:17px;line-height:1.1;text-shadow:0 2px 3px rgba(0,0,0,.45);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-bottom:8px}
-.frame-btn{width:56px;flex:0 0 56px;height:52px;border:2px solid rgba(255,247,223,.75);border-radius:14px;background:rgba(255,253,244,.96);color:#3d2a18;box-shadow:0 4px 0 rgba(35,20,8,.55),0 8px 14px rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:2px}
-.frame-btn:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(35,20,8,.55)}
-.frame-btn .frame-icon{font-size:21px;line-height:1;font-weight:900}
+:root{--top-frame:calc(env(safe-area-inset-top) + 58px);--bottom-frame:calc(env(safe-area-inset-bottom) + 116px)}
+.app{width:100%;max-width:720px;margin:0 auto;padding:calc(var(--top-frame) + 16px) 12px calc(var(--bottom-frame) + 20px)}
+.top-frame,.bottom-frame{position:fixed;left:0;right:0;z-index:25;background:linear-gradient(to bottom,#fff8e7,#ffedc9);box-shadow:0 4px 14px rgba(120,85,35,.16)}
+.top-frame{top:0;height:var(--top-frame);border-bottom:3px solid #e3b96f;box-shadow:0 4px 14px rgba(120,85,35,.14);display:flex;align-items:flex-end;gap:7px;padding:0 10px 6px}
+.bottom-frame{bottom:0;height:var(--bottom-frame);border-top:3px solid #e3b96f;box-shadow:0 -4px 14px rgba(120,85,35,.14)}
+.frame-title{flex:1;min-width:0;color:#6b4a24;font-family:"Yusei Magic","Hiragino Maru Gothic ProN",system-ui,sans-serif;font-size:17px;line-height:1.1;text-shadow:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-bottom:7px}
+.frame-btn{width:54px;flex:0 0 54px;height:46px;border:1.5px solid #e0b96f;border-radius:13px;background:#fffdf6;color:#6b4a24;box-shadow:0 3px 8px rgba(120,85,35,.16);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:2px}
+.frame-btn:active{transform:translateY(1px);box-shadow:0 2px 6px rgba(120,85,35,.16)}
+.frame-btn .frame-icon{font-size:19px;line-height:1;font-weight:900}
 .frame-btn .frame-label{font-size:9.5px;line-height:1.1;font-weight:900;letter-spacing:0;white-space:nowrap}
-.frame-btn[aria-pressed="false"]{background:#d8d2c2;color:#6d6252}
+.frame-btn[aria-pressed="false"]{background:#f3e7cf;color:#8a7658}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:start}
 .envelope,.add{position:relative;width:100%;aspect-ratio:1/1.9;border-radius:6px;overflow:hidden;text-align:left}
 .envelope{background:linear-gradient(100deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 38%),linear-gradient(175deg,#e8f7f8 0%,var(--blue) 55%,#cfecef 100%);border:1px solid var(--blue-edge);box-shadow:0 10px 18px rgba(40,50,25,.28),0 2px 5px rgba(40,50,25,.22),inset 0 0 0 3px rgba(255,255,255,.35);color:#2f3a2e;padding:0;transition:transform .15s ease;user-select:none}
@@ -51,18 +50,17 @@ button,input{font:inherit}button{cursor:pointer}
 .add:active{transform:scale(.95)}
 .add small{padding:0 4px;font-size:11px;font-weight:700;line-height:1.25}
 .empty{grid-column:1/-1;background:rgba(255,253,244,.88);border-radius:18px;padding:18px;font-weight:800;line-height:1.6;color:#2f3a2e}
-.wallet{position:fixed;left:12px;bottom:calc(env(safe-area-inset-bottom) + 42px);z-index:30;display:flex;align-items:stretch;gap:8px}
+.wallet{position:fixed;left:12px;bottom:calc(env(safe-area-inset-bottom) + 15px);z-index:30;display:flex;align-items:stretch;gap:8px}
 .balance-card{border-radius:16px;background:rgba(255,253,244,.95);padding:10px 16px;box-shadow:0 14px 28px rgba(0,0,0,.25);backdrop-filter:blur(4px);color:#2f3a2e}
-@media(prefers-color-scheme:dark){.balance-card{background:rgba(38,41,31,.95);color:#f0efdf}}
 .balance-label{font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--dim)}
 .balance{font-size:24px;line-height:1.25;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
 .allocated{font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums}
 .income-btn{width:56px;border:0;border-radius:16px;background:linear-gradient(to bottom,#f6c453,#e09f2e);color:#5c3d05;box-shadow:0 14px 28px rgba(0,0,0,.25);font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 .income-btn:active{transform:scale(.95)}
 .income-btn span{font-size:24px;line-height:1}.income-btn small{font-size:10px;line-height:1}
-.bills{position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:30;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
-.bill{width:88px;padding:0;border:0;background:transparent;border-radius:4px;touch-action:none;user-select:none;transition:transform .15s ease,opacity .15s ease;animation:bill-appear .25s cubic-bezier(.34,1.56,.64,1) both}
-.bill img{display:block;width:100%;border-radius:4px;box-shadow:0 8px 16px rgba(30,35,15,.45);pointer-events:none}
+.bills{position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom) + 10px);z-index:30;display:flex;flex-direction:column;gap:0;align-items:flex-end}
+.bill{width:78px;margin-top:-13px;padding:0;border:0;background:transparent;border-radius:4px;touch-action:none;user-select:none;transition:transform .15s ease,opacity .15s ease;animation:bill-appear .25s cubic-bezier(.34,1.56,.64,1) both}
+.bill:first-child{margin-top:0}.bill img{display:block;width:100%;border-radius:4px;box-shadow:0 8px 16px rgba(30,35,15,.45);pointer-events:none}
 .bill.selected{transform:translateX(-12px) scale(1.1)}
 .bill.selected img{outline:3px solid var(--orange)}
 .bill.dragging-source{transform:translateX(-12px) translateY(-4px) scale(1.1);opacity:.6}
@@ -98,7 +96,7 @@ button,input{font:inherit}button{cursor:pointer}
 .toast{position:fixed;top:calc(var(--top-frame) + 12px);left:50%;transform:translate(-50%,-12px);z-index:90;background:#2f3a2e;color:white;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:.22s;box-shadow:0 14px 28px rgba(0,0,0,.3);max-width:92vw;text-align:center;white-space:nowrap}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .settings-list{display:grid;gap:10px;margin-top:6px}.settings-list button{width:100%;text-align:left;border:2px solid var(--border);border-radius:16px;background:rgba(255,255,255,.72);color:#2f3a2e;padding:14px 16px;font-weight:800}.settings-list small{display:block;margin-top:3px;color:var(--dim);font-weight:700;line-height:1.45}
-@media(min-width:640px){:root{--bottom-frame:calc(env(safe-area-inset-bottom) + 196px)}.wallet{bottom:calc(env(safe-area-inset-bottom) + 54px)}.app{padding-left:20px;padding-right:20px}.grid{gap:16px}.env-name{font-size:22px}.env-name.medium{font-size:18px}.env-name.long{font-size:16px}.env-name.extra-long{font-size:13px}.env-total{font-size:16px}.env-total.empty-total{font-size:12px}.bill{width:104px}.drag-clone{width:140px}.modal-back{align-items:center;padding:14px}.modal{border-radius:24px;padding-bottom:24px}}
+@media(min-width:640px){:root{--bottom-frame:calc(env(safe-area-inset-bottom) + 132px)}.wallet{bottom:calc(env(safe-area-inset-bottom) + 22px)}.app{padding-left:20px;padding-right:20px}.grid{gap:16px}.env-name{font-size:22px}.env-name.medium{font-size:18px}.env-name.long{font-size:16px}.env-name.extra-long{font-size:13px}.env-total{font-size:16px}.env-total.empty-total{font-size:12px}.bill{width:90px;margin-top:-15px}.drag-clone{width:140px}.modal-back{align-items:center;padding:14px}.modal{border-radius:24px;padding-bottom:24px}}
 @media(prefers-reduced-motion:reduce){.bill,.modal{animation:none}}
 </style>
 </head>
