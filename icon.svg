@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#a8ad7a"/>
+  <path d="M0 170h512M0 341h512M256 0v512" stroke="#3f5a3a" stroke-width="10" opacity=".35"/>
+  <rect x="156" y="66" width="200" height="380" rx="18" fill="#dff3f5" stroke="#6d9aa5" stroke-width="8"/>
+  <g fill="none" stroke="#e85d3d" stroke-width="7">
+    <rect x="292" y="92" width="24" height="34" rx="4"/>
+    <rect x="322" y="92" width="24" height="34" rx="4"/>
+  </g>
+  <text x="256" y="310" text-anchor="middle" font-family="sans-serif" font-size="92" font-weight="900" fill="#2f3a2e">封筒</text>
+</svg>

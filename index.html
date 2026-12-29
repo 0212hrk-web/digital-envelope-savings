@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#a8ad7a">
+<meta name="description" content="車検代や税金など、毎月来ない支出を封筒に分けて積み立てるアプリ">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>デジタル封筒貯金</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--ink:#2f3a2e;--paper:#fffdf4;--blue:#dff3f5;--blue2:#bfe5ea;--orange:#e85d3d;--green:#3f5a3a;--shadow:0 10px 24px rgba(47,58,46,.22)}
+html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;color:var(--ink)}
+body{
+  min-height:100dvh;overflow-x:hidden;
+  background:
+    linear-gradient(90deg,rgba(63,90,58,.28) 0 3px,transparent 3px calc(50% - 2px),rgba(63,90,58,.28) calc(50% - 2px) calc(50% + 1px),transparent calc(50% + 1px)),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.13) 0 2px,transparent 2px 7px),
+    repeating-linear-gradient(90deg,rgba(93,105,55,.12) 0 2px,transparent 2px 8px),
+    linear-gradient(135deg,#c2c48f,#a8ad7a 55%,#979d68);
+  background-size:100% 210px,100% 100%,100% 100%,100% 100%;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+.app{max-width:760px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 96px 128px 14px}
+header{display:flex;align-items:center;gap:8px;margin:2px 0 16px}
+h1{font-size:clamp(22px,6vw,34px);letter-spacing:.04em;margin:0;text-shadow:0 1px #eef0cf}
+.sub{font-size:12px;font-weight:700;opacity:.78;margin-top:2px}
+.spacer{flex:1}
+.icon-btn{width:42px;height:42px;border:2px solid rgba(47,58,46,.55);border-radius:50%;background:rgba(255,253,244,.9);box-shadow:0 4px 0 rgba(47,58,46,.25);font-size:19px;font-weight:900;color:var(--ink)}
+.icon-btn:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(47,58,46,.25)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 10px;align-items:start}
+.envelope,.add{
+  position:relative;width:100%;aspect-ratio:.62;border:0;border-radius:5px 5px 8px 8px;
+  box-shadow:var(--shadow);overflow:hidden;text-align:center;
+}
+.envelope{
+  background:
+    linear-gradient(90deg,rgba(255,255,255,.65),transparent 18%,transparent 82%,rgba(75,130,145,.16)),
+    linear-gradient(180deg,#eefbfd,var(--blue) 45%,var(--blue2));
+  border:1px solid rgba(72,124,137,.35);padding:0;color:var(--ink);
+  transition:transform .16s ease,outline-color .16s ease;outline:4px solid transparent;outline-offset:2px;
+}
+.envelope::before{content:"";position:absolute;inset:0;background:linear-gradient(155deg,transparent 49.5%,rgba(72,124,137,.18) 50%,transparent 50.5%),linear-gradient(25deg,transparent 49.5%,rgba(72,124,137,.13) 50%,transparent 50.5%);pointer-events:none}
+.envelope.drop{transform:translateY(-5px) scale(1.035);outline-color:var(--orange)}
+.postal{position:absolute;top:7px;right:6px;display:flex;gap:2px}
+.postal i{display:block;width:9px;height:13px;border:1.5px solid var(--orange);border-radius:2px;background:rgba(255,255,255,.35)}
+.env-name{position:absolute;top:34px;left:50%;transform:translateX(-50%);writing-mode:vertical-rl;font-size:clamp(17px,4.8vw,25px);font-weight:900;letter-spacing:.16em;max-height:58%;overflow:hidden;white-space:nowrap}
+.env-total{position:absolute;left:4px;right:4px;bottom:8px;font-size:clamp(12px,3.6vw,17px);font-weight:900;background:rgba(255,253,244,.78);border-radius:999px;padding:3px 2px}
+.env-progress{position:absolute;left:7px;right:7px;bottom:38px;height:6px;border-radius:99px;background:rgba(47,58,46,.16);overflow:hidden}
+.env-progress span{display:block;height:100%;background:var(--orange);border-radius:99px}
+.add{background:rgba(255,253,244,.48);border:3px dashed rgba(63,90,58,.58);color:var(--green);font-size:42px;font-weight:300;box-shadow:none}
+.add small{display:block;font-size:12px;font-weight:900;margin-top:2px}
+.empty{grid-column:1/-1;background:rgba(255,253,244,.88);border-radius:18px;padding:18px;font-weight:800;line-height:1.6}
+.wallet{
+  position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));z-index:20;
+  display:flex;align-items:center;gap:10px;background:rgba(255,253,244,.94);border:2px solid rgba(47,58,46,.35);
+  border-radius:22px;padding:10px 12px;box-shadow:var(--shadow);backdrop-filter:blur(8px)
+}
+.income-btn{width:52px;height:52px;border-radius:50%;border:0;background:var(--green);color:white;font-size:27px;font-weight:900;box-shadow:0 5px 0 #263a23}
+.income-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #263a23}
+.balance-label{font-size:11px;font-weight:900;opacity:.7}
+.balance{font-size:24px;line-height:1.1;font-weight:1000;white-space:nowrap}
+.bills{position:fixed;right:max(10px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:20;display:flex;flex-direction:column;gap:9px;align-items:flex-end}
+.bill{
+  width:78px;height:48px;border-radius:7px;border:2px solid rgba(47,58,46,.45);position:relative;overflow:hidden;
+  box-shadow:0 7px 14px rgba(47,58,46,.28);font-weight:1000;color:#243324;touch-action:none;user-select:none;
+  transition:transform .15s ease,box-shadow .15s ease,opacity .15s ease;
+}
+.bill::before{content:"";position:absolute;inset:5px;border:1.5px solid rgba(36,51,36,.35);border-radius:50%}
+.bill span{position:relative;z-index:1;font-size:17px}
+.bill small{position:relative;z-index:1;display:block;font-size:9px;letter-spacing:.12em}
+.bill[data-amount="10000"]{background:linear-gradient(135deg,#e8e2c8,#c9bd91)}
+.bill[data-amount="5000"]{background:linear-gradient(135deg,#d8e6ef,#9fb9cc)}
+.bill[data-amount="1000"]{background:linear-gradient(135deg,#dbead6,#a9c6a4)}
+.bill.selected{transform:translateX(-10px) translateY(-4px) rotate(-2deg);outline:4px solid var(--orange);box-shadow:0 14px 22px rgba(47,58,46,.35)}
+.bill.dragging-source{opacity:.35}
+.drag-clone{position:fixed;z-index:100;pointer-events:none;transform:translate(-50%,-50%) rotate(-3deg) scale(1.08);filter:drop-shadow(0 16px 18px rgba(0,0,0,.3))}
+.hint{position:fixed;left:50%;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 82px);transform:translateX(-50%);z-index:15;background:rgba(47,58,46,.88);color:white;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:800;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}
+.hint.show{opacity:1}
+.modal-back{position:fixed;inset:0;z-index:50;background:rgba(28,36,27,.55);display:none;align-items:flex-end;justify-content:center;padding:14px}
+.modal-back.open{display:flex}
+.modal{width:min(560px,100%);max-height:min(88dvh,760px);overflow:auto;background:var(--paper);border-radius:26px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.modal h2{margin:0 0 6px;font-size:24px}
+.modal p{line-height:1.65}
+.close-row{display:flex;align-items:start;gap:10px}
+.field{margin:14px 0}
+.field label{display:block;font-size:13px;font-weight:900;margin-bottom:6px}
+.field input{width:100%;border:2px solid #ccd2bd;border-radius:14px;padding:13px 14px;background:white;font-size:18px}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.quick button,.secondary,.danger,.primary{border-radius:999px;padding:11px 15px;font-weight:900}
+.quick button,.secondary{border:2px solid #ccd2bd;background:white;color:var(--ink)}
+.primary{border:0;background:var(--green);color:white;box-shadow:0 4px 0 #263a23}
+.danger{border:2px solid #e5aaa0;background:#fff3f0;color:#a52d18}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.actions .primary{flex:1}
+.breakdown{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.breakdown div{background:#eef3df;border-radius:16px;padding:12px 6px;text-align:center}
+.breakdown b{display:block;font-size:19px}
+.breakdown span{font-size:12px;font-weight:800;opacity:.72}
+.total-box{background:var(--blue);border-radius:18px;padding:15px;text-align:center;font-size:28px;font-weight:1000}
+.history-list{display:grid;gap:9px;margin-top:14px}
+.history-item{display:flex;gap:10px;align-items:center;background:white;border:1px solid #e1e5d2;border-radius:16px;padding:11px 12px}
+.history-item .grow{flex:1;min-width:0}
+.history-item b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.history-item small{opacity:.68;font-weight:700}
+.plus{color:#24703a;font-weight:1000}.minus{color:#b33a22;font-weight:1000}
+.note{font-size:13px;background:#f2f4e7;border-radius:14px;padding:11px 12px;line-height:1.6}
+.toast{position:fixed;top:max(14px,env(safe-area-inset-top));left:50%;transform:translate(-50%,-20px);z-index:90;background:var(--ink);color:white;border-radius:999px;padding:10px 15px;font-weight:900;opacity:0;pointer-events:none;transition:.22s;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:430px){
+  .app{padding-right:94px;padding-left:10px}
+  .grid{gap:11px 7px}
+  .postal i{width:7px;height:11px}
+  .env-name{top:30px}
+  .bill{width:74px}
+  .balance{font-size:21px}
+}
+@media(min-width:700px){.app{padding-right:110px}.grid{gap:18px 14px}}
+</style>
+</head>
+<body>
+<main class="app">
+  <header>
+    <div>
+      <h1>デジタル封筒貯金</h1>
+      <div class="sub">毎月来ない支出を、少しずつ封筒へ</div>
+    </div>
+    <div class="spacer"></div>
+    <button class="icon-btn" id="historyBtn" aria-label="履歴">≡</button>
+    <button class="icon-btn" id="soundBtn" aria-label="効果音のオンオフ">♪</button>
+  </header>
+  <section class="grid" id="grid" aria-label="封筒一覧"></section>
+</main>
+
+<div class="wallet">
+  <button class="income-btn" id="incomeBtn" aria-label="収入を入れる">¥</button>
+  <div>
+    <div class="balance-label">分けられる残金</div>
+    <div class="balance" id="balance">¥0</div>
+  </div>
+</div>
+<div class="bills" id="bills" aria-label="お札"></div>
+<div class="hint" id="hint">入れたい封筒をタップ</div>
+<div class="toast" id="toast"></div>
+
+<div class="modal-back" id="modalBack">
+  <section class="modal" role="dialog" aria-modal="true">
+    <div class="close-row">
+      <div style="flex:1" id="modalTitle"></div>
+      <button class="icon-btn" id="closeModal" aria-label="閉じる">×</button>
+    </div>
+    <div id="modalBody"></div>
+  </section>
+</div>
+
+<script>
+(() => {
+  "use strict";
+  const STORAGE_KEY = "digital-envelope-savings-v1";
+  const MAX_ENVELOPES = 10;
+  const DENOMS = [10000, 5000, 1000];
+  const yen = n => "¥" + Math.round(Number(n) || 0).toLocaleString("ja-JP");
+  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 9);
+  const today = () => new Date().toISOString().slice(0, 10);
+
+  const defaultState = () => ({
+    version: 1,
+    balance: 0,
+    sound: true,
+    envelopes: [{
+      id: uid(), name: "車検", bills: {"10000":0,"5000":0,"1000":0},
+      targetAmount: 0, targetDate: "", createdAt: Date.now()
+    }],
+    history: []
+  });
+
+  let state;
+  try {
+    state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || defaultState();
+    if (!Array.isArray(state.envelopes) || !Array.isArray(state.history)) state = defaultState();
+  } catch { state = defaultState(); }
+
+  let selectedBill = 0;
+  let audioCtx = null;
+
+  const grid = document.getElementById("grid");
+  const billsEl = document.getElementById("bills");
+  const balanceEl = document.getElementById("balance");
+  const hint = document.getElementById("hint");
+  const toast = document.getElementById("toast");
+  const modalBack = document.getElementById("modalBack");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalBody = document.getElementById("modalBody");
+  const soundBtn = document.getElementById("soundBtn");
+
+  function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+  function envelopeTotal(env) { return DENOMS.reduce((sum, d) => sum + d * (env.bills[d] || 0), 0); }
+  function addHistory(type, title, amount, envelopeId = "") {
+    state.history.unshift({id: uid(), type, title, amount, envelopeId, at: Date.now()});
+    state.history = state.history.slice(0, 500);
+  }
+  function showToast(message) {
+    toast.textContent = message;
+    toast.classList.add("show");
+    clearTimeout(showToast.timer);
+    showToast.timer = setTimeout(() => toast.classList.remove("show"), 2200);
+  }
+  function beep(kind = "tap") {
+    if (!state.sound) return;
+    try {
+      audioCtx ||= new (window.AudioContext || window.webkitAudioContext)();
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = kind === "success" ? "sine" : "triangle";
+      osc.frequency.setValueAtTime(kind === "success" ? 740 : 420, now);
+      if (kind === "success") osc.frequency.exponentialRampToValueAtTime(1180, now + .13);
+      gain.gain.setValueAtTime(.0001, now);
+      gain.gain.exponentialRampToValueAtTime(.12, now + .015);
+      gain.gain.exponentialRampToValueAtTime(.0001, now + .18);
+      osc.connect(gain).connect(audioCtx.destination);
+      osc.start(now); osc.stop(now + .2);
+    } catch {}
+  }
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  }
+
+  function render() {
+    balanceEl.textContent = yen(state.balance);
+    soundBtn.textContent = state.sound ? "♪" : "×";
+    soundBtn.style.opacity = state.sound ? "1" : ".55";
+    hint.classList.toggle("show", !!selectedBill);
+
+    grid.innerHTML = "";
+    if (!state.envelopes.length) {
+      const empty = document.createElement("div");
+      empty.className = "empty";
+      empty.textContent = "封筒がまだありません。＋から最初の封筒を作ってね。";
+      grid.appendChild(empty);
+    }
+    state.envelopes.forEach(env => {
+      const total = envelopeTotal(env);
+      const button = document.createElement("button");
+      button.className = "envelope";
+      button.dataset.id = env.id;
+      button.setAttribute("aria-label", `${env.name} ${yen(total)}`);
+      const progress = env.targetAmount > 0 ? Math.min(100, total / env.targetAmount * 100) : 0;
+      button.innerHTML = `
+        <span class="postal"><i></i><i></i><i></i></span>
+        <span class="env-name">${escapeHtml(env.name)}</span>
+        ${env.targetAmount > 0 ? `<span class="env-progress"><span style="width:${progress}%"></span></span>` : ""}
+        <span class="env-total">${yen(total)}</span>`;
+      button.addEventListener("click", () => {
+        if (selectedBill) deposit(env.id, selectedBill);
+        else openEnvelope(env.id);
+      });
+      grid.appendChild(button);
+    });
+
+    if (state.envelopes.length < MAX_ENVELOPES) {
+      const add = document.createElement("button");
+      add.className = "add";
+      add.innerHTML = "+<small>封筒を追加</small>";
+      add.addEventListener("click", openAddEnvelope);
+      grid.appendChild(add);
+    }
+
+    billsEl.innerHTML = "";
+    DENOMS.filter(amount => state.balance >= amount).forEach(amount => {
+      const bill = document.createElement("button");
+      bill.className = "bill" + (selectedBill === amount ? " selected" : "");
+      bill.dataset.amount = amount;
+      bill.innerHTML = `<small>ENVELOPE BANK</small><span>${amount.toLocaleString("ja-JP")}円</span>`;
+      bill.setAttribute("aria-label", `${amount}円札を封筒へ入れる`);
+      attachBillDrag(bill, amount);
+      billsEl.appendChild(bill);
+    });
+    save();
+  }
+
+  function deposit(envelopeId, amount) {
+    const env = state.envelopes.find(e => e.id === envelopeId);
+    if (!env || state.balance < amount) return;
+    state.balance -= amount;
+    env.bills[amount] = (env.bills[amount] || 0) + 1;
+    addHistory("deposit", `${env.name}へ${yen(amount)}入れた`, -amount, env.id);
+    selectedBill = 0;
+    beep("success");
+    if (navigator.vibrate) navigator.vibrate(18);
+    render();
+    showToast(`${env.name}へ ${yen(amount)} 入れた`);
+  }
+
+  function attachBillDrag(bill, amount) {
+    let startX = 0, startY = 0, dragging = false, clone = null, pointerId = null;
+    bill.addEventListener("pointerdown", event => {
+      pointerId = event.pointerId;
+      startX = event.clientX; startY = event.clientY; dragging = false;
+      bill.setPointerCapture(pointerId);
+    });
+    bill.addEventListener("pointermove", event => {
+      if (event.pointerId !== pointerId) return;
+      const dx = event.clientX - startX, dy = event.clientY - startY;
+      if (!dragging && Math.hypot(dx, dy) > 9) {
+        dragging = true;
+        selectedBill = 0;
+        clone = bill.cloneNode(true);
+        clone.className = "bill drag-clone";
+        document.body.appendChild(clone);
+        bill.classList.add("dragging-source");
+        beep("tap");
+      }
+      if (dragging && clone) {
+        clone.style.left = event.clientX + "px";
+        clone.style.top = event.clientY + "px";
+        document.querySelectorAll(".envelope").forEach(el => el.classList.remove("drop"));
+        const target = document.elementFromPoint(event.clientX, event.clientY)?.closest(".envelope");
+        if (target) target.classList.add("drop");
+      }
+    });
+    const finish = event => {
+      if (event.pointerId !== pointerId) return;
+      const wasDragging = dragging;
+      const target = wasDragging ? document.elementFromPoint(event.clientX, event.clientY)?.closest(".envelope") : null;
+      clone?.remove(); clone = null; dragging = false; pointerId = null;
+      document.querySelectorAll(".envelope").forEach(el => el.classList.remove("drop"));
+      if (target) deposit(target.dataset.id, amount);
+      else if (!wasDragging) {
+        selectedBill = selectedBill === amount ? 0 : amount;
+        beep("tap");
+        render();
+      } else render();
+    };
+    bill.addEventListener("pointerup", finish);
+    bill.addEventListener("pointercancel", finish);
+  }
+
+  function openModal(title, bodyHtml) {
+    modalTitle.innerHTML = `<h2>${escapeHtml(title)}</h2>`;
+    modalBody.innerHTML = bodyHtml;
+    modalBack.classList.add("open");
+  }
+  function closeModal() { modalBack.classList.remove("open"); }
+  document.getElementById("closeModal").addEventListener("click", closeModal);
+  modalBack.addEventListener("click", event => { if (event.target === modalBack) closeModal(); });
+
+  function openIncome() {
+    openModal("収入を入れる", `
+      <p>分けられるお金を残金に足します。</p>
+      <div class="field"><label for="incomeAmount">金額</label>
+      <input id="incomeAmount" type="number" inputmode="numeric" min="1" step="1000" placeholder="例：30000">
+      <div class="quick">${[5000,10000,30000,50000,100000].map(n=>`<button type="button" data-add="${n}">+${n.toLocaleString()}</button>`).join("")}</div></div>
+      <div class="field"><label for="incomeMemo">メモ（任意）</label><input id="incomeMemo" maxlength="30" placeholder="例：給料、バイト代"></div>
+      <div class="actions"><button class="primary" id="saveIncome">残金に入れる</button></div>`);
+    const amountInput = document.getElementById("incomeAmount");
+    modalBody.querySelectorAll("[data-add]").forEach(btn => btn.addEventListener("click", () => {
+      amountInput.value = (Number(amountInput.value) || 0) + Number(btn.dataset.add);
+    }));
+    document.getElementById("saveIncome").addEventListener("click", () => {
+      const amount = Math.floor(Number(amountInput.value));
+      const memo = document.getElementById("incomeMemo").value.trim();
+      if (!amount || amount <= 0) { showToast("金額を入れてね"); return; }
+      state.balance += amount;
+      addHistory("income", memo ? `収入：${memo}` : "収入を入れた", amount);
+      closeModal(); beep("success"); render();
+      showToast(`残金に ${yen(amount)} 入れた`);
+    });
+    setTimeout(() => amountInput.focus(), 50);
+  }
+  document.getElementById("incomeBtn").addEventListener("click", openIncome);
+
+  function openAddEnvelope() {
+    if (state.envelopes.length >= MAX_ENVELOPES) { showToast("封筒は10個までだよ"); return; }
+    openModal("封筒を追加", `
+      <div class="field"><label for="envName">カテゴリー名</label>
+      <input id="envName" maxlength="14" placeholder="例：車検、奨学金、旅行">
+      <div class="quick">${["車検","奨学金","家に入れるお金","趣味","旅行","税金"].map(n=>`<button type="button" data-name="${n}">${n}</button>`).join("")}</div></div>
+      <div class="actions"><button class="primary" id="saveEnvelope">封筒を作る</button></div>`);
+    const input = document.getElementById("envName");
+    modalBody.querySelectorAll("[data-name]").forEach(btn => btn.addEventListener("click", () => input.value = btn.dataset.name));
+    document.getElementById("saveEnvelope").addEventListener("click", () => {
+      const name = input.value.trim();
+      if (!name) { showToast("名前を入れてね"); return; }
+      const env = {id:uid(), name, bills:{"10000":0,"5000":0,"1000":0}, targetAmount:0, targetDate:"", createdAt:Date.now()};
+      state.envelopes.push(env);
+      addHistory("create", `封筒「${name}」を作った`, 0, env.id);
+      closeModal(); beep("success"); render();
+    });
+    setTimeout(() => input.focus(), 50);
+  }
+
+  function monthlyNeeded(env) {
+    const total = envelopeTotal(env);
+    if (!env.targetAmount || total >= env.targetAmount) return 0;
+    if (!env.targetDate) return env.targetAmount - total;
+    const now = new Date(); now.setHours(0,0,0,0);
+    const target = new Date(env.targetDate + "T00:00:00");
+    const months = Math.max(1, Math.ceil((target - now) / (1000 * 60 * 60 * 24 * 30.44)));
+    return Math.ceil((env.targetAmount - total) / months / 1000) * 1000;
+  }
+
+  function openEnvelope(id) {
+    const env = state.envelopes.find(e => e.id === id);
+    if (!env) return;
+    const total = envelopeTotal(env);
+    const needed = monthlyNeeded(env);
+    openModal(env.name, `
+      <div class="total-box">${yen(total)}</div>
+      <div class="breakdown">${DENOMS.map(d=>`<div><b>${env.bills[d] || 0}枚</b><span>${d.toLocaleString()}円札</span></div>`).join("")}</div>
+      ${env.targetAmount ? `<p class="note">目標 ${yen(env.targetAmount)}${env.targetDate ? `（${escapeHtml(env.targetDate)}まで）` : ""}<br>${total >= env.targetAmount ? "目標達成！" : `あと ${yen(env.targetAmount-total)}。目安は月 ${yen(needed)}。`}</p>` : ""}
+      <div class="field"><label>残金へ戻す</label><div class="quick">
+        ${DENOMS.map(d=>`<button type="button" data-return="${d}" ${env.bills[d] ? "" : "disabled style='opacity:.35'"}>${d.toLocaleString()}円を1枚戻す</button>`).join("")}
+      </div></div>
+      <div class="field"><label for="spendAmount">封筒から使う金額</label>
+        <input id="spendAmount" type="number" inputmode="numeric" min="1" step="100" placeholder="例：12000">
+      </div>
+      <div class="actions"><button class="primary" id="spendBtn">使ったことにする</button></div>
+      <hr style="border:0;border-top:1px solid #e1e5d2;margin:22px 0">
+      <div class="field"><label for="editName">名前</label><input id="editName" maxlength="14" value="${escapeHtml(env.name)}"></div>
+      <div class="field"><label for="targetAmount">目標額（任意）</label><input id="targetAmount" type="number" inputmode="numeric" min="0" step="1000" value="${env.targetAmount || ""}" placeholder="例：80000"></div>
+      <div class="field"><label for="targetDate">目標日（任意）</label><input id="targetDate" type="date" value="${escapeHtml(env.targetDate || "")}"></div>
+      <div class="actions">
+        <button class="secondary" id="saveEnv">設定を保存</button>
+        <button class="danger" id="deleteEnv">封筒を削除</button>
+      </div>`);
+    modalBody.querySelectorAll("[data-return]").forEach(btn => btn.addEventListener("click", () => {
+      const amount = Number(btn.dataset.return);
+      if (!env.bills[amount]) return;
+      env.bills[amount]--; state.balance += amount;
+      addHistory("return", `${env.name}から${yen(amount)}戻した`, amount, env.id);
+      beep("tap"); render(); openEnvelope(id);
+    }));
+    document.getElementById("spendBtn").addEventListener("click", () => {
+      let amount = Math.floor(Number(document.getElementById("spendAmount").value));
+      if (!amount || amount <= 0 || amount > envelopeTotal(env)) { showToast("使える金額を入れてね"); return; }
+      const original = amount;
+      // 大きいお札から崩して、残りは小さい額面で組み直す
+      let remainingTotal = envelopeTotal(env) - amount;
+      env.bills = {"10000":0,"5000":0,"1000":0};
+      DENOMS.forEach(d => { env.bills[d] = Math.floor(remainingTotal / d); remainingTotal -= env.bills[d] * d; });
+      // 1000円未満の端数は残金へ戻す
+      if (remainingTotal > 0) state.balance += remainingTotal;
+      addHistory("spend", `${env.name}から${yen(original)}使った`, -original, env.id);
+      closeModal(); beep("success"); render(); showToast(`${env.name}から ${yen(original)} 使った`);
+    });
+    document.getElementById("saveEnv").addEventListener("click", () => {
+      const name = document.getElementById("editName").value.trim();
+      if (!name) { showToast("名前を入れてね"); return; }
+      env.name = name;
+      env.targetAmount = Math.max(0, Math.floor(Number(document.getElementById("targetAmount").value) || 0));
+      env.targetDate = document.getElementById("targetDate").value;
+      closeModal(); render(); showToast("保存した");
+    });
+    document.getElementById("deleteEnv").addEventListener("click", () => {
+      const returned = envelopeTotal(env);
+      if (!confirm(`「${env.name}」を削除する？ 中の${yen(returned)}は残金へ戻るよ。`)) return;
+      state.balance += returned;
+      state.envelopes = state.envelopes.filter(e => e.id !== env.id);
+      addHistory("delete", `封筒「${env.name}」を削除した`, returned, env.id);
+      closeModal(); render(); showToast("封筒を削除した");
+    });
+  }
+
+  function openHistory() {
+    const items = state.history.length ? state.history.map(item => {
+      const date = new Date(item.at);
+      const label = `${date.getMonth()+1}/${date.getDate()} ${String(date.getHours()).padStart(2,"0")}:${String(date.getMinutes()).padStart(2,"0")}`;
+      const amount = item.amount ? `<span class="${item.amount > 0 ? "plus" : "minus"}">${item.amount > 0 ? "+" : "−"}${yen(Math.abs(item.amount)).slice(1)}円</span>` : "";
+      return `<div class="history-item"><div class="grow"><b>${escapeHtml(item.title)}</b><small>${label}</small></div>${amount}</div>`;
+    }).join("") : `<p class="note">履歴はまだありません。収入や封筒への入金をすると、ここに残ります。</p>`;
+    openModal("履歴", `
+      <p class="note">データはこの端末のブラウザ内に保存されます。サーバーには送られません。</p>
+      <div class="history-list">${items}</div>
+      <div class="actions">
+        <button class="secondary" id="exportBtn">データを書き出す</button>
+        <button class="danger" id="resetBtn">全部リセット</button>
+      </div>`);
+    document.getElementById("exportBtn").addEventListener("click", async () => {
+      const text = JSON.stringify(state, null, 2);
+      try { await navigator.clipboard.writeText(text); showToast("データをコピーした"); }
+      catch { prompt("このデータをコピーして保存してね", text); }
+    });
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if (!confirm("封筒・残金・履歴を全部消す？")) return;
+      state = defaultState(); selectedBill = 0; closeModal(); render(); showToast("リセットした");
+    });
+  }
+  document.getElementById("historyBtn").addEventListener("click", openHistory);
+  soundBtn.addEventListener("click", () => { state.sound = !state.sound; render(); if (state.sound) beep("success"); });
+
+  render();
+})();
+</script>
+</body>
+</html>
