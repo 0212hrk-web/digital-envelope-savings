@@ -19,9 +19,17 @@ body{min-height:100dvh;overflow-x:hidden;background-color:#a9ad7c;background-ima
 @media(prefers-color-scheme:dark){:root{--paper:#26291f;--ink:#f0efdf;--dim:#b3b69e;--border:#3d4130}body{background-color:#565c3e;background-image:linear-gradient(to right,rgba(24,40,28,.9) 0 10px,transparent 10px),linear-gradient(to bottom,rgba(24,40,28,.6) 0 6px,transparent 6px),repeating-linear-gradient(to right,rgba(255,255,235,.05) 0 2px,rgba(0,0,0,.12) 2px 4px),repeating-linear-gradient(to bottom,rgba(255,255,235,.03) 0 3px,rgba(0,0,0,.10) 3px 6px),linear-gradient(160deg,#60664a 0%,#525840 55%,#484e38 100%)}}
 button,input{font:inherit}button{cursor:pointer}
 .font-hand{font-family:"Yusei Magic","Hiragino Maru Gothic ProN",system-ui,sans-serif}
-.app{width:100%;max-width:720px;margin:0;padding:calc(env(safe-area-inset-top) + 64px) 12px 192px}
-.top-btn{position:fixed;top:calc(env(safe-area-inset-top) + 12px);z-index:30;width:44px;height:44px;border:0;border-radius:50%;background:rgba(0,0,0,.30);color:#fff;box-shadow:0 8px 18px rgba(0,0,0,.25);backdrop-filter:blur(4px);font-size:20px;font-weight:900}
-#historyBtn{left:12px}#soundBtn{right:12px}
+:root{--top-frame:calc(env(safe-area-inset-top) + 68px);--bottom-frame:calc(env(safe-area-inset-bottom) + 172px)}
+.app{width:100%;max-width:720px;margin:0 auto;padding:calc(var(--top-frame) + 18px) 12px calc(var(--bottom-frame) + 22px)}
+.top-frame,.bottom-frame{position:fixed;left:0;right:0;z-index:25;background:repeating-linear-gradient(to right,rgba(255,235,190,.06) 0 2px,rgba(35,20,8,.10) 2px 5px),linear-gradient(to bottom,#755334,#5b3f27 55%,#4a301d);box-shadow:0 8px 20px rgba(35,25,10,.35)}
+.top-frame{top:0;height:var(--top-frame);border-bottom:4px solid #2e2013;box-shadow:inset 0 -2px 0 #c9a45c,0 8px 20px rgba(35,25,10,.35);display:flex;align-items:flex-end;gap:8px;padding:0 10px 8px}
+.bottom-frame{bottom:0;height:var(--bottom-frame);border-top:4px solid #2e2013;box-shadow:inset 0 2px 0 #c9a45c,0 -8px 20px rgba(35,25,10,.35)}
+.frame-title{flex:1;min-width:0;color:#fff7df;font-family:"Yusei Magic","Hiragino Maru Gothic ProN",system-ui,sans-serif;font-size:17px;line-height:1.1;text-shadow:0 2px 3px rgba(0,0,0,.45);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-bottom:8px}
+.frame-btn{width:52px;height:52px;border:2px solid rgba(255,247,223,.75);border-radius:14px;background:rgba(255,253,244,.96);color:#3d2a18;box-shadow:0 4px 0 rgba(35,20,8,.55),0 8px 14px rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:2px}
+.frame-btn:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(35,20,8,.55)}
+.frame-btn .frame-icon{font-size:21px;line-height:1;font-weight:900}
+.frame-btn .frame-label{font-size:10px;line-height:1.1;font-weight:900;letter-spacing:.02em}
+.frame-btn[aria-pressed="false"]{background:#d8d2c2;color:#6d6252}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:start}
 .envelope,.add{position:relative;width:100%;aspect-ratio:1/1.9;border-radius:6px;overflow:hidden;text-align:left}
 .envelope{background:linear-gradient(100deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 38%),linear-gradient(175deg,#e8f7f8 0%,var(--blue) 55%,#cfecef 100%);border:1px solid var(--blue-edge);box-shadow:0 10px 18px rgba(40,50,25,.28),0 2px 5px rgba(40,50,25,.22),inset 0 0 0 3px rgba(255,255,255,.35);color:#2f3a2e;padding:0;transition:transform .15s ease;user-select:none}
@@ -43,7 +51,7 @@ button,input{font:inherit}button{cursor:pointer}
 .add:active{transform:scale(.95)}
 .add small{padding:0 4px;font-size:11px;font-weight:700;line-height:1.25}
 .empty{grid-column:1/-1;background:rgba(255,253,244,.88);border-radius:18px;padding:18px;font-weight:800;line-height:1.6;color:#2f3a2e}
-.wallet{position:fixed;left:12px;bottom:calc(env(safe-area-inset-bottom) + 16px);z-index:30;display:flex;align-items:stretch;gap:8px}
+.wallet{position:fixed;left:12px;bottom:calc(env(safe-area-inset-bottom) + 42px);z-index:30;display:flex;align-items:stretch;gap:8px}
 .balance-card{border-radius:16px;background:rgba(255,253,244,.95);padding:10px 16px;box-shadow:0 14px 28px rgba(0,0,0,.25);backdrop-filter:blur(4px);color:#2f3a2e}
 @media(prefers-color-scheme:dark){.balance-card{background:rgba(38,41,31,.95);color:#f0efdf}}
 .balance-label{font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--dim)}
@@ -52,15 +60,15 @@ button,input{font:inherit}button{cursor:pointer}
 .income-btn{width:56px;border:0;border-radius:16px;background:linear-gradient(to bottom,#f6c453,#e09f2e);color:#5c3d05;box-shadow:0 14px 28px rgba(0,0,0,.25);font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 .income-btn:active{transform:scale(.95)}
 .income-btn span{font-size:24px;line-height:1}.income-btn small{font-size:10px;line-height:1}
-.bills{position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom) + 16px);z-index:30;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
-.bill{width:96px;padding:0;border:0;background:transparent;border-radius:4px;touch-action:none;user-select:none;transition:transform .15s ease,opacity .15s ease;animation:bill-appear .25s cubic-bezier(.34,1.56,.64,1) both}
+.bills{position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:30;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.bill{width:88px;padding:0;border:0;background:transparent;border-radius:4px;touch-action:none;user-select:none;transition:transform .15s ease,opacity .15s ease;animation:bill-appear .25s cubic-bezier(.34,1.56,.64,1) both}
 .bill img{display:block;width:100%;border-radius:4px;box-shadow:0 8px 16px rgba(30,35,15,.45);pointer-events:none}
 .bill.selected{transform:translateX(-12px) scale(1.1)}
 .bill.selected img{outline:3px solid var(--orange)}
 .bill.dragging-source{transform:translateX(-12px) translateY(-4px) scale(1.1);opacity:.6}
 @keyframes bill-appear{0%{transform:translateY(10px) scale(.8);opacity:0}100%{transform:translateY(0) scale(1);opacity:1}}
 .drag-clone{position:fixed;z-index:100;width:118px;pointer-events:none;transform:translate(-50%,-78%) rotate(-5deg) scale(1.06);filter:drop-shadow(0 18px 24px rgba(30,35,15,.5))}
-.hint{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 12px);transform:translateX(-50%);z-index:30;background:rgba(0,0,0,.55);color:white;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:700;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s;backdrop-filter:blur(4px)}
+.hint{position:fixed;left:50%;top:calc(var(--top-frame) + 12px);transform:translateX(-50%);z-index:30;background:rgba(0,0,0,.55);color:white;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:700;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s;backdrop-filter:blur(4px)}
 .hint.show{opacity:1}
 .modal-back{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center}
 .modal-back.open{display:flex}
@@ -87,15 +95,21 @@ button,input{font:inherit}button{cursor:pointer}
 .history-item .grow{flex:1;min-width:0}.history-item b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.history-item small{color:var(--dim);font-weight:700}
 .plus{color:#24703a;font-weight:800}.minus{color:#b33a22;font-weight:800}
 .note{font-size:13px;background:rgba(127,145,105,.14);border-radius:14px;padding:11px 12px;line-height:1.6}
-.toast{position:fixed;top:calc(env(safe-area-inset-top) + 64px);left:50%;transform:translate(-50%,-12px);z-index:90;background:#2f3a2e;color:white;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:.22s;box-shadow:0 14px 28px rgba(0,0,0,.3);max-width:92vw;text-align:center;white-space:nowrap}
+.toast{position:fixed;top:calc(var(--top-frame) + 12px);left:50%;transform:translate(-50%,-12px);z-index:90;background:#2f3a2e;color:white;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:.22s;box-shadow:0 14px 28px rgba(0,0,0,.3);max-width:92vw;text-align:center;white-space:nowrap}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-@media(min-width:640px){.app{padding-left:20px;padding-right:20px}.grid{gap:16px}.env-name{font-size:22px}.env-name.medium{font-size:18px}.env-name.long{font-size:16px}.env-name.extra-long{font-size:13px}.env-total{font-size:16px}.env-total.empty-total{font-size:12px}.bill{width:118px}.drag-clone{width:140px}.modal-back{align-items:center;padding:14px}.modal{border-radius:24px;padding-bottom:24px}}
+.settings-list{display:grid;gap:10px;margin-top:6px}.settings-list button{width:100%;text-align:left;border:2px solid var(--border);border-radius:16px;background:rgba(255,255,255,.72);color:#2f3a2e;padding:14px 16px;font-weight:800}.settings-list small{display:block;margin-top:3px;color:var(--dim);font-weight:700;line-height:1.45}
+@media(min-width:640px){:root{--bottom-frame:calc(env(safe-area-inset-bottom) + 196px)}.wallet{bottom:calc(env(safe-area-inset-bottom) + 54px)}.app{padding-left:20px;padding-right:20px}.grid{gap:16px}.env-name{font-size:22px}.env-name.medium{font-size:18px}.env-name.long{font-size:16px}.env-name.extra-long{font-size:13px}.env-total{font-size:16px}.env-total.empty-total{font-size:12px}.bill{width:104px}.drag-clone{width:140px}.modal-back{align-items:center;padding:14px}.modal{border-radius:24px;padding-bottom:24px}}
 @media(prefers-reduced-motion:reduce){.bill,.modal{animation:none}}
 </style>
 </head>
 <body>
-<button class="top-btn" id="historyBtn" aria-label="履歴">≡</button>
-<button class="top-btn" id="soundBtn" aria-label="効果音のオンオフ">♪</button>
+<header class="top-frame">
+  <div class="frame-title">デジタル封筒貯金</div>
+  <button class="frame-btn" id="historyBtn" aria-label="履歴を開く"><span class="frame-icon">≡</span><span class="frame-label">履歴</span></button>
+  <button class="frame-btn" id="soundBtn" aria-label="効果音をオフにする" aria-pressed="true"><span class="frame-icon" id="soundIcon">♪</span><span class="frame-label" id="soundLabel">音オン</span></button>
+  <button class="frame-btn" id="settingsBtn" aria-label="設定を開く"><span class="frame-icon">⚙</span><span class="frame-label">設定</span></button>
+</header>
+<div class="bottom-frame" aria-hidden="true"></div>
 <main class="app">
   <section class="grid" id="grid" aria-label="封筒一覧"></section>
 </main>
@@ -199,8 +213,10 @@ button,input{font:inherit}button{cursor:pointer}
   function render() {
     balanceEl.textContent = yen(state.balance);
     allocatedEl.textContent = "封筒の中 " + yen(state.envelopes.reduce((sum, env) => sum + envelopeTotal(env), 0));
-    soundBtn.textContent = state.sound ? "♪" : "×";
-    soundBtn.style.opacity = state.sound ? "1" : ".55";
+    document.getElementById("soundIcon").textContent = state.sound ? "♪" : "×";
+    document.getElementById("soundLabel").textContent = state.sound ? "音オン" : "ミュート";
+    soundBtn.setAttribute("aria-pressed", String(state.sound));
+    soundBtn.setAttribute("aria-label", state.sound ? "効果音をオフにする" : "効果音をオンにする");
     hint.classList.toggle("show", !!selectedBill);
 
     grid.innerHTML = "";
@@ -460,7 +476,20 @@ button,input{font:inherit}button{cursor:pointer}
       state = defaultState(); selectedBill = 0; closeModal(); render(); showToast("リセットした");
     });
   }
+  function openSettings() {
+    openModal("設定", `
+      <div class="settings-list">
+        <button type="button" id="settingsSound">${state.sound ? "効果音をオフにする" : "効果音をオンにする"}<small>現在：${state.sound ? "オン" : "ミュート中"}</small></button>
+        <button type="button" id="settingsHistory">履歴を見る<small>収入・入金・使ったお金の記録</small></button>
+      </div>
+      <p class="note" style="margin-top:14px">データはこの端末のブラウザ内に保存されます。サーバーには送られません。</p>`);
+    document.getElementById("settingsSound").addEventListener("click", () => {
+      state.sound = !state.sound; render(); if (state.sound) beep("success"); openSettings();
+    });
+    document.getElementById("settingsHistory").addEventListener("click", openHistory);
+  }
   document.getElementById("historyBtn").addEventListener("click", openHistory);
+  document.getElementById("settingsBtn").addEventListener("click", openSettings);
   soundBtn.addEventListener("click", () => { state.sound = !state.sound; render(); if (state.sound) beep("success"); });
 
   render();
