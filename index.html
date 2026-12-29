@@ -136,6 +136,12 @@ html,body{height:100dvh;overflow:hidden}
   .app{max-width:none;padding-left:40px;padding-right:40px}
   .grid{width:100%;grid-template-columns:repeat(4,minmax(130px,190px));justify-content:space-between;column-gap:24px}
 }
+
+/* 封筒の縦長形状は変えない */
+.envelope,.add{aspect-ratio:1/1.9;height:auto;max-height:100%}
+@media(min-width:640px){
+  .grid{grid-template-columns:repeat(4,calc(((100dvh - var(--top-frame) - var(--bottom-frame) - 216px) / 3) / 1.9));justify-content:space-between}
+}
 </style>
 </head>
 <body>
