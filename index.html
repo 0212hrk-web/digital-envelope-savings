@@ -130,6 +130,12 @@ html,body{height:100dvh;overflow:hidden}
 .grid{height:100%;align-content:start;grid-auto-rows:minmax(0,calc((100dvh - var(--top-frame) - var(--bottom-frame) - 196px) / 3));width:min(100%,calc((((100dvh - var(--top-frame) - var(--bottom-frame) - 196px) / 3) / 1.9) * 4 + 30px));margin:0 auto}
 .envelope,.add{height:100%;aspect-ratio:auto}
 @media(min-width:640px){.app{padding:16px 20px 10px}.grid{gap:12px;width:min(100%,calc((((100dvh - var(--top-frame) - var(--bottom-frame) - 216px) / 3) / 1.9) * 4 + 36px));grid-auto-rows:minmax(0,calc((100dvh - var(--top-frame) - var(--bottom-frame) - 216px) / 3))}}
+
+/* PCでは横幅いっぱいに封筒の間隔を広げる */
+@media(min-width:640px){
+  .app{max-width:none;padding-left:40px;padding-right:40px}
+  .grid{width:100%;grid-template-columns:repeat(4,minmax(130px,190px));justify-content:space-between;column-gap:24px}
+}
 </style>
 </head>
 <body>
